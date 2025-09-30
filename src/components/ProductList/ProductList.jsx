@@ -4,7 +4,7 @@ import { ShopContext } from "../ShopContext/ShopContext";
 import "./ProductList.css";
 
 const ProductList = () => {
-  const { products } = useContext(ShopContext);
+  const { filteredProducts } = useContext(ShopContext);
 
   return (
     <div className="product-container">
@@ -12,7 +12,7 @@ const ProductList = () => {
         <h2>Our Elegant Collections</h2>
       </div>
       <div className="product-grid">
-        {products.map((product) => {
+        {filteredProducts.map((product) => {
           const { id, image, title, price } = product;
           return (
             <div key={id} className="product-card">

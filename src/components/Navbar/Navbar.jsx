@@ -6,14 +6,22 @@ import "./Navbar.css";
 
 const Navbar = () => {
   const [search, setSearch] = useState("")
-  const { searchproducts} = useContext(ShopContext)
+  const { searchProducts, setHeroVisible} = useContext(ShopContext)
     window.addEventListener('scroll', ()=> {
-         const navbar = document.querySelector('navbar');
+         const navbar = document.querySelector(".navbar");
     navbar.classList.toggle('active', window.scrollY > 100)
     })
     const handleSearch = (e)=> {
       setSearch(e.target.value)
-      searchproducts(e.target.value)
+      searchProducts(e.target.value)
+    }
+
+    const handleClick = () => {
+      setHeroVisible(false)
+    }
+
+    const handlecancelClick = () => {
+      setHeroVisible(true)
     }
    
   return (
@@ -25,9 +33,13 @@ const Navbar = () => {
         <BiSearch className="search-icon" />
         <input className="input-search"
          placeholder="search product"
+         type="text"
          value={search}
-         onChange={handleSearch} />
-        <MdCancel className="cancel-icon" />
+         onChange={handleSearch}
+         onClick={handleClick} />
+        <MdCancel 
+        className="cancel-icon" 
+        onClick={handlecancelClick}/>
       </div>
       <div className="nav-icons">
         <div className="cart-icon">

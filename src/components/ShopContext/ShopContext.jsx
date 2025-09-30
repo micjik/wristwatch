@@ -6,22 +6,23 @@ export const ShopContext = createContext();
 
 const ShopContextProvider = ({ children })=> {
     const[products, setproducts] = useState(productsData)
-    const[filteredProducts, setFilteredproducts] = useState(productsData)
+    const[filteredProducts, setFilteredProducts] = useState(productsData)
+    const [heroVisible, setHeroVisible] = useState(true)
 
     const searchProducts = (search) => {
         const query = search.trim().toLowerCase()
         if(query === '') {
-            setFilteredproducts(products)
+            setFilteredProducts(products)
         }
         else {
             const filtered = products.filter((product)=> {
                return product.title.toLowerCase().includes(query)
             })
-            setFilteredproducts(filtered)
+            setFilteredProducts(filtered)
         }
     }
     return(
-       <ShopContext.Provider value={{products, searchProducts, filteredProducts, setproducts}}>
+       <ShopContext.Provider value={{products, searchProducts, filteredProducts, setproducts,heroVisible, setHeroVisible}}>
         {children}
        </ShopContext.Provider>
     )
